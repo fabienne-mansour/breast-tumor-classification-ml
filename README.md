@@ -79,9 +79,9 @@ These results demonstrate strong discriminative performance while prioritizing t
 - This project demonstrates methodology rather than a deployable clinical system.
 
 ## Repository Structure
-- `notebooks/` — Jupyter notebook containing full analysis and modeling
-- `data/` — Dataset used for the project
-- `README.md` — Project overview and findings
+- [notebooks/](notebooks/) — Jupyter notebook with full analysis and modeling  
+- [data/](breast_cancer_wisconsin.csv) — Dataset used for the project  
+- [README.md](README.md) — Project overview and findings  
 
 ## How to Run
 1. Open the notebook: `Project_1.ipynb`
