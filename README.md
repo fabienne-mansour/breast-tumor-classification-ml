@@ -1,4 +1,4 @@
-### Breast Tumor Classification (Benign vs Malignant)
+# Project 1 — Breast Tumor Classification (Benign vs Malignant)
 
 ## Overview
 This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured clinical features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
@@ -6,7 +6,7 @@ This project builds a binary classification model to predict whether a breast tu
 ## Clinical Relevance
 From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumor as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimizing false negatives.
 
-##Problem Framing
+## Problem Framing
 The task is formulated as a supervised binary classification problem. Logistic Regression is used as a baseline model due to its interpretability and suitability for clinical decision support. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behavior, error types, and clinical trade-offs before introducing additional complexity.
 
 ## Dataset
