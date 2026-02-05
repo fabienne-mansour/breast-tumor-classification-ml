@@ -79,7 +79,8 @@ These results demonstrate strong discriminative performance while prioritizing t
 - This project demonstrates methodology rather than a deployable clinical system.
 
 ## Repository Structure
-- [notebooks/](notebooks/) — Jupyter notebook with full analysis and modeling  
+- [Breast cancer classification notebook](logistic_regression_breast_tumor_classification.ipynb
+) — Jupyter notebook with full analysis and modeling  
 - [data/](breast_cancer_wisconsin.csv) — Dataset used for the project  
 - [README.md](README.md) — Project overview and findings  
 
