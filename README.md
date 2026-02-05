@@ -1,4 +1,4 @@
-Breast Tumor Classification (Benign vs Malignant)
+##Breast Tumor Classification (Benign vs Malignant)
 
 ## Overview
 This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured clinical features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
