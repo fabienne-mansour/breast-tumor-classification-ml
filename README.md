@@ -43,7 +43,7 @@ Although ROC–AUC is very high, clinical performance depends on the chosen deci
 Using the scaled model:
 - Threshold **0.5** → Confusion Matrix `[[71, 1], [3, 39]]`
 - Threshold **0.4** → Confusion Matrix `[[71, 1], [2, 40]]`
-- Threshold **0.3** → Confusion Matrix `[[71, 1], [1, 41]]`  ✅ best trade-off observed
+- Threshold **0.3** → Confusion Matrix `[[71, 1], [1, 41]]`  ✅ clinically preferable trade-off
 - Threshold **0.2** → Confusion Matrix `[[68, 4], [1, 41]]` (FN remains low but FP increases)
 
 A threshold of **0.3** reduced false negatives to **1** while keeping false positives low (**1**), which is often a clinically preferable trade-off in oncology.
