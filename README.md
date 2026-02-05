@@ -1,57 +1,87 @@
 # Project 1 — Breast Tumor Classification (Benign vs Malignant)
 
 ## Overview
-This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured clinical features. The goal is to demonstrate an end-to-end medical ML workflow: data checks, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
+This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured clinical features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
 
 ## Clinical Relevance
-In oncology, **false negatives** are high-risk errors because a missed malignant case may delay diagnosis and treatment. For that reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis with attention to minimizing false negatives.
+From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumor as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimizing false negatives.
+
+##Problem Framing
+The task is formulated as a supervised binary classification problem. Logistic Regression is used as a baseline model due to its interpretability and suitability for clinical decision support. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behavior, error types, and clinical trade-offs before introducing additional complexity.
 
 ## Dataset
-- Source file used in this repo: `breast_cancer_wisconsin.csv`
-- Target column: `diagnosis`  
+The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)** dataset, sourced from the UCI Machine Learning Repository. Each row represents a tumor sample described by numeric features computed from digitized images of fine needle aspirates.
+
+- Target variable: `diagnosis`  
   - `B` (Benign) → 0  
   - `M` (Malignant) → 1  
-- Non-predictive identifiers (e.g., `id`) are excluded from features.
-- An accidental CSV index column (e.g., `Unnamed: ...`) is removed if present.
+- Non-predictive identifiers (e.g., patient ID) are excluded from the feature set.
+- The dataset contains only numeric clinical features suitable for baseline classification modeling.
+
+**Dataset source:**  
+https://archive.ics.uci.edu/ml/datasets/Breast+Cancer+Wisconsin+(Diagnostic)
 
 ## Methods
-1. **EDA & quality checks**: dataset shape, class distribution, missingness, and duplicates.
-2. **Baseline model**: Logistic Regression (unscaled features).
-3. **Feature scaling**: StandardScaler applied to improve optimization and ensure features contribute comparably.
-4. **Evaluation**: accuracy, confusion matrix, sensitivity, specificity, precision, ROC curve, and AUC.
-5. **Threshold optimization**: evaluate thresholds below 0.5 to reduce false negatives in a clinically meaningful way.
+The analysis follows a structured machine learning workflow:
+
+1. Data loading and initial validation
+2. Feature/target separation and sanity checks
+3. Baseline model training using Logistic Regression
+4. Model evaluation with clinically relevant metrics
+5. Feature scaling and model re-training
+6. Threshold optimization to reduce false negatives
+
+## Modeling Approach
+A Logistic Regression classifier was used as the baseline model. This choice was made due to its interpretability, stability, and frequent use in clinical decision-support systems.
+
+The dataset was split into training and test sets to evaluate generalization performance. The baseline model was trained on raw feature values to establish a reference point before introducing preprocessing steps such as feature scaling.
+
+Model convergence was ensured by increasing the maximum number of iterations (`max_iter`) to avoid premature stopping during optimization.
+
+## Evaluation Strategy
+Model performance was evaluated using multiple metrics to reflect clinical priorities:
+
+- **Accuracy** to measure overall correctness
+- **Confusion Matrix** to analyze error types
+- **Sensitivity (Recall)** to assess the model’s ability to correctly identify malignant tumors
+- **ROC–AUC** to evaluate discriminative ability across classification thresholds
+
+Particular emphasis was placed on minimizing **false negatives**, as these represent malignant tumors incorrectly classified as benign and pose the greatest clinical risk.
+
+## Threshold Optimization
+While a default classification threshold of 0.5 is commonly used, it may not be optimal for clinical decision-making.
+Multiple thresholds were evaluated to assess the trade-off between false negatives and false positives.
+
+Lowering the threshold allowed the model to identify additional malignant cases at the cost of a small increase in false positives. A threshold of **0.3** was selected as the optimal trade-off, reducing false negatives to one while maintaining a low false positive rate.
 
 ## Results
 
-### Baseline Logistic Regression (Unscaled)
-- Accuracy: **0.9386**
-- ROC–AUC: **0.9924**
-- Confusion Matrix: `[[TN, FP], [FN, TP]] = [[71, 1], [6, 36]]`
+The baseline Logistic Regression model achieved strong discriminative performance on the test set.
 
-Key note: despite strong discrimination (high AUC), the default decision threshold still results in missed malignant cases.
+After feature scaling and threshold optimization, the final model achieved:
+- **Accuracy:** 96.5%
+- **ROC–AUC:** 0.996
+- **False Negatives:** 1
+- **False Positives:** 1
+  
+These results demonstrate strong discriminative performance while prioritizing the reduction of clinically critical false negatives.
 
-### Logistic Regression (Scaled with StandardScaler)
-- Accuracy: **0.9649**
-- ROC–AUC: **0.9960**
-- Confusion Matrix: `[[71, 1], [3, 39]]`
+## Key Findings
+- Feature scaling improved model performance and reduced false negatives.
+- Threshold optimization had a greater impact on clinical safety than changes in model architecture.
+- Even with a high ROC–AUC, default thresholds may not be appropriate for clinical use.
+- Careful evaluation of false negatives is essential when applying ML models in medical contexts.
 
-Scaling improved performance and reduced false negatives while maintaining a low false positive rate.
+## Limitations
+- The dataset is relatively small and may not represent real-world population diversity.
+- The model was trained on structured features only and does not incorporate imaging or genomic data.
+- Logistic Regression assumes linear decision boundaries, which may limit performance on more complex patterns.
+- This project demonstrates methodology rather than a deployable clinical system.
 
-## Threshold Optimization (Clinical Decision Policy)
-Although ROC–AUC is very high, clinical performance depends on the chosen decision threshold (default is 0.5). Lowering the threshold increased sensitivity and reduced false negatives.
-
-Using the scaled model:
-- Threshold **0.5** → Confusion Matrix `[[71, 1], [3, 39]]`
-- Threshold **0.4** → Confusion Matrix `[[71, 1], [2, 40]]`
-- Threshold **0.3** → Confusion Matrix `[[71, 1], [1, 41]]`  ✅ clinically preferable trade-off
-- Threshold **0.2** → Confusion Matrix `[[68, 4], [1, 41]]` (FN remains low but FP increases)
-
-A threshold of **0.3** reduced false negatives to **1** while keeping false positives low (**1**), which is often a clinically preferable trade-off in oncology.
-
-## Limitations & Next Steps
-- This is a single-dataset exercise; clinical deployment would require external validation and careful governance.
-- Threshold selection should be aligned with clinical workflow, prevalence, and downstream costs.
-- Future improvements could include calibration, cross-validation, and comparison with alternative models.
+## Repository Structure
+- `notebooks/` — Jupyter notebook containing full analysis and modeling
+- `data/` — Dataset used for the project
+- `README.md` — Project overview and findings
 
 ## How to Run
 1. Open the notebook: `Project_1.ipynb`
