@@ -79,13 +79,7 @@ These results demonstrate strong discriminative performance while prioritizing t
 - This project demonstrates methodology rather than a deployable clinical system.
 
 ## Repository Structure
-- [Breast cancer classification notebook](logistic_regression_breast_tumor_classification.ipynb
+- [Exploratory & Modeling notebook](logistic_regression_breast_tumor_classification.ipynb
 ) — Jupyter notebook with full analysis and modeling  
-- [data/](breast_cancer_wisconsin.csv) — Dataset used for the project  
+- [Data/](breast_cancer_wisconsin.csv) — Dataset used for the project  
 - [README.md](README.md) — Project overview and findings  
-
-## How to Run
-1. Open the notebook: `Project_1.ipynb`
-2. Ensure dependencies are installed:
-   - pandas, numpy, matplotlib, scikit-learn
-3. Run cells top-to-bottom to reproduce results.
