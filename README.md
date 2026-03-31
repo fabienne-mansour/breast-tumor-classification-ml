@@ -80,5 +80,5 @@ These results demonstrate strong discriminative performance while prioritizing t
 
 ## Repository Structure
 - [Exploratory & Modeling notebook](logistic_regression_breast_tumor_classification.ipynb)
-- [Data/](breast_cancer_wisconsin.csv) — Dataset used for the project  
-- [README.md](README.md) — Project overview and findings  
+- [Dataset](breast_cancer_wisconsin.csv) 
+- [Project overview and findings](https://github.com/fabienne-mansour/breast-tumor-classification-ml/blob/main/README.md) 
