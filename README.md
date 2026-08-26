@@ -30,7 +30,7 @@ From a clinical perspective, particular attention is given to **false negatives*
 The task is formulated as a supervised binary classification problem. Logistic Regression is used as a baseline model due to its interpretability and suitability for clinical decision support. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behaviour, error types, and clinical trade-offs before introducing additional complexity.
 
 ## Dataset
-The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)** dataset, sourced from the UCI Machine Learning Repository. Each row represents a tumour sample described by numeric features computed from digitized images of fine needle aspirates.
+The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)** dataset, sourced from the UCI Machine Learning Repository. Each row represents a tumour sample described by numeric features computed from digitised images of fine needle aspirates.
 
 - Target variable: `diagnosis`  
   - `B` (Benign) → 0  
@@ -84,7 +84,7 @@ After feature scaling, with a classification threshold of 0.3, the final model a
 - **False Negatives:** 1
 - **False Positives:** 1
   
-These results demonstrate strong discriminative performance while prioritizing the reduction of clinically critical false negatives.
+These results demonstrate strong discriminative performance while prioritising the reduction of clinically critical false negatives.
 
 ## Key Findings
 - Feature scaling improved model performance and reduced false negatives.
@@ -105,7 +105,7 @@ The importance of sensitivity and reducing false negatives also applies to real-
 
 The **Mammography Screening with Artificial Intelligence (MASAI)** trial evaluated AI-supported mammography screening in more than 100,000 women within the Swedish screening programme. The AI system was used to support radiologists during screening rather than replace them.
 
-The trial found that AI-supported screening achieved higher sensitivity than standard double reading (**80.5% vs 73.8%**) while maintaining the same specificity (**98.5%**). It also showed a non-inferior interval cancer rate, meaning that using AI did not lead to more cancers being missed between screening rounds.
+The trial found that AI-supported screening achieved higher sensitivity than standard double reading (**80.5% vs 73.8%**) while maintaining the same specificity (**98.5%**). It also showed a non-inferior interval cancer rate, meaning that AI-supported screening did not show a higher interval cancer rate than standard screening.
 
 This connects directly with the main idea explored in this project. While this model uses structured cell-nuclei features for binary classification, MASAI shows how **sensitivity, missed cancers, false positives, and clinical workflow** become important when AI is tested in real screening programmes.
 
@@ -119,6 +119,6 @@ This connects directly with the main idea explored in this project. While this m
   https://doi.org/10.1016/S0140-6736(25)02464-X
 
 ## Repository Structure
-- [Exploratory & modelling notebook](logistic_regression_breast_tumour_classification.ipynb)
+- [Exploratory & modelling notebook](logistic_regression_breast_tumor_classification.ipynb)
 - [Dataset](breast_cancer_wisconsin.csv) 
-- [Project overview and findings](https://github.com/fabienne-mansour/breast-tumour-classification-ml/blob/main/README.md) 
+- [Project overview and findings](https://github.com/fabienne-mansour/breast-tumor-classification-ml/blob/main/README.md) 
