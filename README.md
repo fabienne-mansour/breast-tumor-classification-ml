@@ -1,7 +1,7 @@
-# Breast Tumor Classification (Benign vs Malignant)
+# Breast Tumour Classification (Benign vs Malignant)
 
 ## Overview
-This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured cell-nuclei features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
+This project builds a binary classification model to predict whether a breast tumour is **malignant (1)** or **benign (0)** using structured cell-nuclei features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modelling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimisation.
 
 **Tools:** Python, pandas, NumPy, scikit-learn, Matplotlib, Jupyter Notebook.
 
@@ -12,9 +12,9 @@ This project builds a binary classification model to predict whether a breast tu
 - [Problem Framing](#problem-framing)
 - [Dataset](#dataset)
 - [Methods](#methods)
-- [Modeling Approach](#modeling-approach)
+- [Modelling Approach](#modelling-approach)
 - [Evaluation Strategy](#evaluation-strategy)
-- [Threshold Optimization](#threshold-optimization)
+- [Threshold Optimisation](#threshold-optimisation)
 - [Results](#results)
 - [Key Findings](#key-findings)
 - [Limitations](#limitations)
@@ -24,10 +24,10 @@ This project builds a binary classification model to predict whether a breast tu
 
 ## Project Objective
 
-From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumour as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimizing false negatives.
+From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumour as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimising false negatives.
 
 ## Problem Framing
-The task is formulated as a supervised binary classification problem. Logistic Regression is used as a baseline model due to its interpretability and suitability for clinical decision support. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behavior, error types, and clinical trade-offs before introducing additional complexity.
+The task is formulated as a supervised binary classification problem. Logistic Regression is used as a baseline model due to its interpretability and suitability for clinical decision support. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behaviour, error types, and clinical trade-offs before introducing additional complexity.
 
 ## Dataset
 The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)** dataset, sourced from the UCI Machine Learning Repository. Each row represents a tumour sample described by numeric features computed from digitized images of fine needle aspirates.
@@ -49,26 +49,26 @@ The analysis follows a structured machine learning workflow:
 3. Baseline model training using Logistic Regression
 4. Model evaluation with clinically relevant metrics
 5. Feature scaling and model re-training
-6. Threshold optimization to reduce false negatives
+6. Threshold optimisation to reduce false negatives
 
-## Modeling Approach
+## Modelling Approach
 A Logistic Regression classifier was used as the baseline model. This choice was made due to its interpretability, stability, and frequent use in clinical decision-support systems.
 
-The dataset was split into training and test sets to evaluate generalization performance. The baseline model was trained on raw feature values to establish a reference point before introducing preprocessing steps such as feature scaling.
+The dataset was split into training and test sets to evaluate generalisation performance. The baseline model was trained on raw feature values to establish a reference point before introducing preprocessing steps such as feature scaling.
 
-Model convergence was ensured by increasing the maximum number of iterations (`max_iter`) to avoid premature stopping during optimization.
+Model convergence was ensured by increasing the maximum number of iterations (`max_iter`) to avoid premature stopping during optimisation.
 
 ## Evaluation Strategy
 Model performance was evaluated using multiple metrics to reflect clinical priorities:
 
 - **Accuracy** to measure overall correctness
-- **Confusion Matrix** to analyze error types
-- **Sensitivity (Recall)** to assess the model’s ability to correctly identify malignant tumors
+- **Confusion Matrix** to analyse error types
+- **Sensitivity (Recall)** to assess the model’s ability to correctly identify malignant tumours
 - **ROC–AUC** to evaluate discriminative ability across classification thresholds
 
-Particular emphasis was placed on minimizing **false negatives**, as these represent malignant tumours incorrectly classified as benign and pose the greatest clinical risk.
+Particular emphasis was placed on minimising **false negatives**, as these represent malignant tumours incorrectly classified as benign and pose the greatest clinical risk.
 
-## Threshold Optimization
+## Threshold Optimisation
 While a default classification threshold of 0.5 is commonly used, it may not be optimal for clinical decision-making.
 Multiple thresholds were evaluated to assess the trade-off between false negatives and false positives.
 
@@ -78,7 +78,7 @@ Lowering the threshold allowed the model to identify additional malignant cases 
 
 The baseline Logistic Regression model achieved strong discriminative performance on the test set.
 
-After feature scaling and threshold optimization, the final model achieved:
+After feature scaling, with a classification threshold of 0.3, the final model achieved:
 - **Accuracy:** 96.5%
 - **ROC–AUC:** 0.996
 - **False Negatives:** 1
@@ -88,7 +88,7 @@ These results demonstrate strong discriminative performance while prioritizing t
 
 ## Key Findings
 - Feature scaling improved model performance and reduced false negatives.
-- Threshold optimization had a greater impact on clinical safety than changes in model architecture.
+- Threshold adjustment had a greater impact on reducing false negatives than feature scaling alone.
 - Even with a high ROC–AUC, default thresholds may not be appropriate for clinical use.
 - Careful evaluation of false negatives is essential when applying ML models in medical contexts.
 
@@ -107,7 +107,7 @@ The **Mammography Screening with Artificial Intelligence (MASAI)** trial evaluat
 
 The trial found that AI-supported screening achieved higher sensitivity than standard double reading (**80.5% vs 73.8%**) while maintaining the same specificity (**98.5%**). It also showed a non-inferior interval cancer rate, meaning that using AI did not lead to more cancers being missed between screening rounds.
 
-This connects directly with the main idea explored in this project. While this model uses structured tumour features for binary classification, MASAI shows how **sensitivity, missed cancers, false positives, and clinical workflow** become important when AI is tested in real screening programmes.
+This connects directly with the main idea explored in this project. While this model uses structured cell-nuclei features for binary classification, MASAI shows how **sensitivity, missed cancers, false positives, and clinical workflow** become important when AI is tested in real screening programmes.
 
 ## References
 
@@ -119,6 +119,6 @@ This connects directly with the main idea explored in this project. While this m
   https://doi.org/10.1016/S0140-6736(25)02464-X
 
 ## Repository Structure
-- [Exploratory & Modeling notebook](logistic_regression_breast_tumor_classification.ipynb)
+- [Exploratory & modelling notebook](logistic_regression_breast_tumour_classification.ipynb)
 - [Dataset](breast_cancer_wisconsin.csv) 
-- [Project overview and findings](https://github.com/fabienne-mansour/breast-tumor-classification-ml/blob/main/README.md) 
+- [Project overview and findings](https://github.com/fabienne-mansour/breast-tumour-classification-ml/blob/main/README.md) 
