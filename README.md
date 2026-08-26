@@ -98,6 +98,25 @@ These results demonstrate strong discriminative performance while prioritizing t
 - Logistic Regression assumes linear decision boundaries, which may limit performance on more complex patterns.
 - This project demonstrates methodology rather than a deployable clinical system.
 
+## Clinical Perspective
+
+The importance of sensitivity and reducing false negatives also applies to real-world breast cancer screening.
+
+The **Mammography Screening with Artificial Intelligence (MASAI)** trial evaluated AI-supported mammography screening in more than 100,000 women within the Swedish screening programme. The AI system was used to support radiologists during screening rather than replace them.
+
+The trial found that AI-supported screening achieved higher sensitivity than standard double reading (**80.5% vs 73.8%**) while maintaining the same specificity (**98.5%**). It also showed a non-inferior interval cancer rate, meaning that using AI did not lead to more cancers being missed between screening rounds.
+
+This connects directly with the main idea explored in this project. While this model uses structured tumour features for binary classification, MASAI shows how **sensitivity, missed cancers, false positives, and clinical workflow** become important when AI is tested in real screening programmes.
+
+## References
+
+### Clinical AI
+
+- Gommers, J., Hernström, V., Josefsson, V., et al. (2026).  
+  *Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study: a randomised, controlled, non-inferiority, single-blinded, population-based, screening-accuracy trial.*  
+  **The Lancet, 407**(10527), 505–514.  
+  https://doi.org/10.1016/S0140-6736(25)02464-X
+
 ## Repository Structure
 - [Exploratory & Modeling notebook](logistic_regression_breast_tumor_classification.ipynb)
 - [Dataset](breast_cancer_wisconsin.csv) 
