@@ -3,7 +3,27 @@
 ## Overview
 This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured clinical features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
 
-## Clinical Relevance
+**Tools:** Python, pandas, NumPy, scikit-learn, Matplotlib, Jupyter Notebook.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Project Objective](#project-objective)
+- [Problem Framing](#problem-framing)
+- [Dataset](#dataset)
+- [Methods](#methods)
+- [Modeling Approach](#modeling-approach)
+- [Evaluation Strategy](#evaluation-strategy)
+- [Threshold Optimization](#threshold-optimization)
+- [Results](#results)
+- [Key Findings](#key-findings)
+- [Limitations](#limitations)
+- [Clinical Perspective](#clinical-perspective)
+- [References](#references)
+- [Repository Structure](#repository-structure)
+
+## Project Objective
+
 From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumor as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimizing false negatives.
 
 ## Problem Framing
