@@ -1,7 +1,7 @@
 # Breast Tumor Classification (Benign vs Malignant)
 
 ## Overview
-This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured clinical features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
+This project builds a binary classification model to predict whether a breast tumor is **malignant (1)** or **benign (0)** using structured cell-nuclei features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modeling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimization.
 
 **Tools:** Python, pandas, NumPy, scikit-learn, Matplotlib, Jupyter Notebook.
 
@@ -24,19 +24,19 @@ This project builds a binary classification model to predict whether a breast tu
 
 ## Project Objective
 
-From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumor as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimizing false negatives.
+From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumour as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimizing false negatives.
 
 ## Problem Framing
 The task is formulated as a supervised binary classification problem. Logistic Regression is used as a baseline model due to its interpretability and suitability for clinical decision support. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behavior, error types, and clinical trade-offs before introducing additional complexity.
 
 ## Dataset
-The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)** dataset, sourced from the UCI Machine Learning Repository. Each row represents a tumor sample described by numeric features computed from digitized images of fine needle aspirates.
+The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)** dataset, sourced from the UCI Machine Learning Repository. Each row represents a tumour sample described by numeric features computed from digitized images of fine needle aspirates.
 
 - Target variable: `diagnosis`  
   - `B` (Benign) → 0  
   - `M` (Malignant) → 1  
 - Non-predictive identifiers (e.g., patient ID) are excluded from the feature set.
-- The dataset contains only numeric clinical features suitable for baseline classification modeling.
+- The dataset contains numeric features derived from cell nuclei, making it suitable for baseline binary classification modelling.
 
 **Dataset source:**  
 https://archive.ics.uci.edu/ml/datasets/Breast+Cancer+Wisconsin+(Diagnostic)
@@ -66,13 +66,13 @@ Model performance was evaluated using multiple metrics to reflect clinical prior
 - **Sensitivity (Recall)** to assess the model’s ability to correctly identify malignant tumors
 - **ROC–AUC** to evaluate discriminative ability across classification thresholds
 
-Particular emphasis was placed on minimizing **false negatives**, as these represent malignant tumors incorrectly classified as benign and pose the greatest clinical risk.
+Particular emphasis was placed on minimizing **false negatives**, as these represent malignant tumours incorrectly classified as benign and pose the greatest clinical risk.
 
 ## Threshold Optimization
 While a default classification threshold of 0.5 is commonly used, it may not be optimal for clinical decision-making.
 Multiple thresholds were evaluated to assess the trade-off between false negatives and false positives.
 
-Lowering the threshold allowed the model to identify additional malignant cases at the cost of a small increase in false positives. A threshold of **0.3** was selected as the optimal trade-off, reducing false negatives to one while maintaining a low false positive rate.
+Lowering the threshold allowed the model to identify additional malignant cases at the cost of a small increase in false positives. A threshold of 0.3 provided a useful trade-off in this experiment, reducing false negatives to one while maintaining a low false positive rate.
 
 ## Results
 
@@ -96,6 +96,7 @@ These results demonstrate strong discriminative performance while prioritizing t
 - The dataset is relatively small and may not represent real-world population diversity.
 - The model was trained on structured features only and does not incorporate imaging or genomic data.
 - Logistic Regression assumes linear decision boundaries, which may limit performance on more complex patterns.
+- Thresholds were explored using the test data, so future work should use a separate validation set for threshold selection before final testing.
 - This project demonstrates methodology rather than a deployable clinical system.
 
 ## Clinical Perspective
