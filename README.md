@@ -122,3 +122,9 @@ This connects directly with the main idea explored in this project. While this m
 - [Exploratory & modelling notebook](logistic_regression_breast_tumor_classification.ipynb)
 - [Dataset](breast_cancer_wisconsin.csv) 
 - [Project overview and findings](https://github.com/fabienne-mansour/breast-tumor-classification-ml/blob/main/README.md) 
+
+## Copyright
+
+© 2026 Fabienne Mansour. All rights reserved.
+
+This repository is shared publicly for portfolio, educational and research demonstration purposes. No permission is granted to reproduce, redistribute, or create derivative works from the code, notebooks, figures, or written content without prior permission.
