@@ -78,7 +78,7 @@ Lowering the threshold allowed the model to identify additional malignant cases 
 
 The baseline Logistic Regression model achieved strong discriminative performance on the test set.
 
-After feature scaling, with a classification threshold of 0.3, the final model achieved:
+After feature scaling, using an explored classification threshold of 0.3, the model achieved:
 - **Accuracy:** 96.5%
 - **ROC–AUC:** 0.996
 - **False Negatives:** 1
