@@ -27,7 +27,7 @@ This project builds a binary classification model to predict whether a breast tu
 From a clinical perspective, particular attention is given to **false negatives**, as misclassifying a malignant tumour as benign may delay diagnosis and negatively impact patient outcomes. For this reason, evaluation focuses not only on accuracy, but also on **sensitivity/recall**, **ROC–AUC**, and **confusion matrix** analysis, with emphasis on minimising false negatives.
 
 ## Problem Framing
-The task is formulated as a supervised binary classification problem. Logistic Regression is used as a baseline model due to its interpretability and suitability for clinical decision support. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behaviour, error types, and clinical trade-offs before introducing additional complexity.
+The task is formulated as a supervised binary classification problem. Logistic Regression is used as an interpretable probabilistic baseline for binary classification. While more complex models may achieve higher performance, an interpretable baseline allows clear analysis of model behaviour, error types and clinical trade-offs before introducing additional complexity.
 
 ## Dataset
 The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)** dataset, sourced from the UCI Machine Learning Repository. Each row represents a tumour sample described by numeric features computed from digitised images of fine needle aspirates.
@@ -52,7 +52,7 @@ The analysis follows a structured machine learning workflow:
 6. Threshold exploration to assess false-negative trade-offs
 
 ## Modelling Approach
-A Logistic Regression classifier was used as the baseline model. This choice was made due to its interpretability, stability, and frequent use in clinical decision-support systems.
+A Logistic Regression classifier was used as the baseline model because it provides an interpretable and well-established approach to binary classification.
 
 The dataset was split into training and test sets to evaluate generalisation performance. The baseline model was trained on raw feature values to establish a reference point before introducing preprocessing steps such as feature scaling.
 
