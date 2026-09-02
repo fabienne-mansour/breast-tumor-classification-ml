@@ -14,7 +14,7 @@ This project builds a binary classification model to predict whether a breast tu
 - [Methods](#methods)
 - [Modelling Approach](#modelling-approach)
 - [Evaluation Strategy](#evaluation-strategy)
-- [Threshold Optimisation](#threshold-optimisation)
+- [Threshold Exploration](#threshold-exploration)
 - [Results](#results)
 - [Key Findings](#key-findings)
 - [Limitations](#limitations)
@@ -49,7 +49,7 @@ The analysis follows a structured machine learning workflow:
 3. Baseline model training using Logistic Regression
 4. Model evaluation with clinically relevant metrics
 5. Feature scaling and model re-training
-6. Threshold optimisation to reduce false negatives
+6. Threshold exploration to assess false-negative trade-offs
 
 ## Modelling Approach
 A Logistic Regression classifier was used as the baseline model. This choice was made due to its interpretability, stability, and frequent use in clinical decision-support systems.
@@ -68,7 +68,7 @@ Model performance was evaluated using multiple metrics to reflect clinical prior
 
 Particular emphasis was placed on minimising **false negatives**, as these represent malignant tumours incorrectly classified as benign and pose the greatest clinical risk.
 
-## Threshold Optimisation
+## Threshold Exploration
 While a default classification threshold of 0.5 is commonly used, it may not be optimal for clinical decision-making.
 Multiple thresholds were evaluated to assess the trade-off between false negatives and false positives.
 
