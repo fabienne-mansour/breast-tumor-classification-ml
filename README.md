@@ -1,7 +1,7 @@
 # Breast Tumour Classification (Benign vs Malignant)
 
 ## Overview
-This project builds a binary classification model to predict whether a breast tumour is **malignant (1)** or **benign (0)** using structured cell-nuclei features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modelling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold optimisation.
+This project builds a binary classification model to predict whether a breast tumour is **malignant (1)** or **benign (0)** using structured cell-nuclei features. The objective is to demonstrate an end-to-end medical machine learning workflow, including data validation, baseline modelling, evaluation with clinically relevant metrics, preprocessing (scaling), and threshold exploration.
 
 **Tools:** Python, pandas, NumPy, scikit-learn, Matplotlib, Jupyter Notebook.
 
