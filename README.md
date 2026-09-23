@@ -97,6 +97,7 @@ These results demonstrate strong discriminative performance while prioritising t
 - The model was trained on structured features only and does not incorporate imaging or genomic data.
 - Logistic Regression assumes linear decision boundaries, which may limit performance on more complex patterns.
 - Thresholds were explored using the test data, so future work should use a separate validation set for threshold selection before final testing.
+- Probability calibration was not formally assessed, so the model’s predicted probabilities should not be interpreted as validated clinical risk estimates.
 - This project demonstrates methodology rather than a deployable clinical system.
 
 ## Clinical Perspective
@@ -121,7 +122,13 @@ This connects directly with the main idea explored in this project. While this m
 ## Repository Structure
 - [Exploratory & modelling notebook](logistic_regression_breast_tumor_classification.ipynb)
 - [Dataset](breast_cancer_wisconsin.csv) 
-- [Project overview and findings](https://github.com/fabienne-mansour/breast-tumor-classification-ml/blob/main/README.md) 
+- [Project overview and findings](https://github.com/fabienne-mansour/breast-tumor-classification-ml/blob/main/README.md)
+
+## Disclaimer
+
+This project was developed for educational and research purposes as part of a medical AI portfolio. The model was evaluated on a public research dataset and has not been clinically validated for diagnosis, screening or patient care.
+
+The results should not be interpreted as medical advice or as evidence that the model is suitable for clinical decision-making.
 
 ## Copyright
 
