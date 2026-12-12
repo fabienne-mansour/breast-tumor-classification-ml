@@ -41,6 +41,17 @@ The dataset used in this project is the **Breast Cancer Wisconsin (Diagnostic)**
 **Dataset source:**  
 https://archive.ics.uci.edu/ml/datasets/Breast+Cancer+Wisconsin+(Diagnostic)
 
+**Dataset attribution and licence**
+
+Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1993).
+*Breast Cancer Wisconsin (Diagnostic)* [Dataset].
+UCI Machine Learning Repository.
+https://doi.org/10.24432/C5DW2B
+
+The original dataset is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+The copyright statement for this repository applies to my original code, figures and written content, not to the underlying third-party dataset.
+
 ## Methods
 The analysis follows a structured machine learning workflow:
 
