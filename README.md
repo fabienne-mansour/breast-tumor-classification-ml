@@ -76,15 +76,11 @@ Lowering the threshold allowed the model to identify additional malignant cases 
 
 ## Results
 
-The baseline Logistic Regression model achieved strong discriminative performance on the test set.
+The scaled Logistic Regression model achieved 96.5% accuracy and a ROC-AUC of 0.996 on the test set using the default classification threshold of 0.5, with 3 false negatives and 1 false positive.
 
-After feature scaling, using an explored classification threshold of 0.3, the model achieved:
-- **Accuracy:** 96.5%
-- **ROC–AUC:** 0.996
-- **False Negatives:** 1
-- **False Positives:** 1
-  
-These results demonstrate strong discriminative performance while prioritising the reduction of clinically critical false negatives.
+Exploratory threshold adjustment showed that lowering the threshold to 0.3 reduced false negatives to 1 while maintaining 1 false positive, corresponding to 98.2% accuracy on the same test set.
+
+Because thresholds were explored using the test set, these results should be considered exploratory rather than an unbiased evaluation of a preselected threshold.
 
 ## Key Findings
 - Feature scaling improved model performance and reduced false negatives.
